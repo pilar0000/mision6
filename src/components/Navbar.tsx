@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clapperboard, Heart, Film } from "lucide-react";
+import { Clapperboard, Heart, Film, Tv } from "lucide-react";
 
 export default function Navbar() {
   return (
@@ -30,6 +30,15 @@ export default function Navbar() {
             <Film size={18} />
             Películas
           </Link>
+
+
+          <Link
+            href="/cartelera"
+            className="flex items-center gap-2 transition hover:text-cine-violeta"
+            >
+                <Tv size={18} />
+                Cartelera
+            </Link>
 
           <Link
             href="/favoritos"
