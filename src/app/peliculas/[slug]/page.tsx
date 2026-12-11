@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BotonFavorito from "@/components/BotonFavorito";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -124,6 +125,10 @@ export default async function PeliculaPage({ params }: Props) {
               <p className="text-lg leading-relaxed text-gray-400">
                 {pelicula.descripcion}
               </p>
+            </div>
+
+            <div className="mt-8">
+                <BotonFavorito slug={pelicula.slug} />
             </div>
 
             {/* Información adicional */}
