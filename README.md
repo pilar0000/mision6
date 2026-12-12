@@ -2,6 +2,12 @@
 
 ### Tu próxima película empieza aquí.
 
+## 🌐 Demo en producción
+
+Puedes acceder a la aplicación publicada en Vercel:
+
+[CineVerse - Ver aplicación](https://cineverse-liard-delta.vercel.app/)
+
 CineVerse es una aplicación web dedicada al mundo del cine, desarrollada como proyecto final de la asignatura Web I.
 
 Mi objetivo ha sido crear una plataforma visual, intuitiva y responsive donde los usuarios puedan descubrir películas, consultar información sobre ellas y guardar sus favoritas.
