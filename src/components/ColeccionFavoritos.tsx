@@ -1,28 +1,23 @@
 'use client';
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Heart, Trash2 } from "lucide-react";
 import { peliculas } from "@/lib/peliculas";
 import {
-  obtenerFavoritos,
+  useFavoritos,
   alternarFavorito,
 } from "@/lib/favoritos";
 import PeliculaCard from "@/components/PeliculaCard";
 
 export default function ColeccionFavoritos() {
-  const [favoritos, setFavoritos] = useState<string[]>([]);
-
-  useEffect(() => {
-    setFavoritos(obtenerFavoritos());
-  }, []);
+  const favoritos = useFavoritos();
 
   const coleccion = peliculas.filter((pelicula) =>
     favoritos.includes(pelicula.slug)
   );
 
   function eliminarFavorito(slug: string) {
-    setFavoritos(alternarFavorito(slug));
+    alternarFavorito(slug);
   }
 
   return (
@@ -60,7 +55,10 @@ export default function ColeccionFavoritos() {
 
           <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
             {coleccion.map((pelicula) => (
-              <div key={pelicula.id} className="flex flex-col gap-3">
+              <div
+                key={pelicula.id}
+                className="flex flex-col gap-3"
+              >
 
                 <PeliculaCard pelicula={pelicula} />
 

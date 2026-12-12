@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect } from "react";
 import { Heart } from "lucide-react";
 import {
-  obtenerFavoritos,
+  useFavoritos,
   alternarFavorito,
 } from "@/lib/favoritos";
 
@@ -12,16 +11,11 @@ export default function BotonFavorito({
 }: {
   slug: string;
 }) {
-  const [favorito, setFavorito] = useState(false);
-
-  useEffect(() => {
-    setFavorito(obtenerFavoritos().includes(slug));
-  }, [slug]);
+  const favoritos = useFavoritos();
+  const favorito = favoritos.includes(slug);
 
   function cambiarFavorito() {
-    const nuevosFavoritos = alternarFavorito(slug);
-
-    setFavorito(nuevosFavoritos.includes(slug));
+    alternarFavorito(slug);
   }
 
   return (
